@@ -1,0 +1,45 @@
+package com.example.service;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import org.assertj.core.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+
+import com.example.Config;
+
+class RegisterTest {
+
+    // 9 Add a static field to hold a reference to the Register bean:
+    private static Register register;
+
+
+    // 10 Add a static void method annotated with @BeforeAll.
+    @BeforeAll
+    public static void setup(){
+        ApplicationContext spring = new AnnotationConfigApplicationContext(Config.class);
+        register = spring.getBean(Register.class);
+    }
+    //  Instantiate the ApplicationContext using AnnotationConfigApplicationContext.
+    //  (Reference the code you just completed in App.java for guidance.)
+    //  Get the Register bean from the ApplicationContext.
+    //  Assign the Register bean to the static field.
+
+    //  TODO-11: Write a @Test method to verify the computeTotal method.
+    @Test
+    void testRegister(){
+        Assertions.assertThat(register.computeTotal(100.00)).isEqualTo(105.0);
+    }
+    //  Call the computeTotal method on the Register bean.
+    //  Pass in a double value of 100.00.
+    //  Use the assertThat method to verify that the result isEqualTo 105.00.
+    //  Hint: assertThat( ... ).isEqualTo( ... )   
+
+
+
+    //  TODO-12: Organize your imports.  Save your work.
+    //  Run this test.  It should pass.
+
+}
